@@ -15,7 +15,32 @@ namespace Gorev_Takip_Sistemi.Controllers
 
         public IActionResult Index()
         {
-            return View();
+            //ViewBag.Name = "Hasan";//OLM VİEWBAG ASLINDA VERİ TİPİYMİŞ AMK ViewBag.Osuruk yazsam mesela osuruk adunda bi değişken oluşturuyo sonra o da Viewa paket olarak gidiyo paket açılıyo ve içindeki değer gözüküyo
+
+            List<TodoItem> todoItems = new List<TodoItem>
+            {
+                new TodoItem
+                {
+                    Id = 1,
+                    Title = "Asp.Net Öğren",
+                    IsCompleted = false
+                },
+
+                new TodoItem
+                {
+                    Id = 2,
+                    Title = "SQL Çalış",
+                    IsCompleted = true
+                },
+
+                new TodoItem
+                {
+                    Id = 3,
+                    Title = "Oyun Oyna",
+                    IsCompleted = false
+                }
+            };
+            return View(todoItems);
         }
 
         public IActionResult About()
