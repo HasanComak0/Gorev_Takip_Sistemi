@@ -1,0 +1,47 @@
+﻿using Gorev_Takip_Sistemi.Models;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Gorev_Takip_Sistemi.Controllers
+{
+    public class TodoController : Controller
+    {
+        public IActionResult Index()
+        {
+            List<TodoItem> todoItems = new List<TodoItem>
+            {
+                new TodoItem
+                {
+                    Id = 1,
+                    Title = "Asp.Net Öğren",
+                    IsCompleted = false
+                },
+
+                new TodoItem
+                {
+                    Id = 2,
+                    Title = "SQL Çalış",
+                    IsCompleted = true
+                },
+
+                new TodoItem
+                {
+                    Id = 3,
+                    Title = "Oyun Oyna",
+                    IsCompleted = false
+                }
+            };
+            return View(todoItems);
+        }
+        public IActionResult Create() 
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Create(TodoItem todo)
+        {
+            //return Content(todo.Title);//bu dalga tarayıcıya sadece düz metin gönderiyomuş
+            return RedirectToAction(nameof(Index));//"Tarayıcıya git ve Index Action'ına yeniden istek at."
+        }
+    }
+}

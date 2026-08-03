@@ -22,7 +22,7 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");//bu satır diyo ki kullanıcı url kısmına hiçbişey yazmazsa yani https://localhost:7135/
+    pattern: "{controller=Todo}/{action=Index}/{id?}");//bu satır diyo ki kullanıcı url kısmına hiçbişey yazmazsa yani https://localhost:7135/
                                                        //olursa default olarak https://localhost:7135/home adresine gitsin
 
 app.Run();
