@@ -41,7 +41,7 @@ namespace Gorev_Takip_Sistemi.Controllers
         public IActionResult Create(TodoItem todo)
         {
             //return Content(todo.Title);//bu dalga tarayıcıya sadece düz metin gönderiyomuş
-            return RedirectToAction(nameof(Index));//"Tarayıcıya git ve Index Action'ına yeniden istek at."
+            return RedirectToAction(nameof(Index));//"Tarayıcıya git ve Index Action'ına yeniden istek at." Yani burda Index sayfasına dönüyo sadece
         }
     }
 }
