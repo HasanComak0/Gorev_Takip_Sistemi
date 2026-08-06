@@ -11,11 +11,14 @@
           asp-action="Create"
           method="post">
         
+        <div asp-validation-summary="All" class="text-danger"></div><!--Bu dalga TÜM validation işlemlerini kontrol eder hata varsa oraya yazar-->
 
         <div class="mb-3">
             <label class="form-label">Görev Başlığı</label>
 
             <input asp-for="Title" class="form-control" /><!--bu asp-for formdan controllerdaki create methoduna TodoItem.Title nesnesini götürüyo otomatik yapıyo-->
+
+            <span asp-validation-for="Title" class="text-danger"></span><!--bu SADECE TİTLE için validation işlemlerini kontrol eder hata varsa oraya yazar-->
         </div>
 
         <div class="form-check mb-3">
@@ -33,3 +36,11 @@
     </form>
 
 </div>
+
+<!--Partial View dediğimiz şey, başka sayfaların içine gömülen küçük View parçalarıdır.-->
+@section Scripts 
+{
+    <partial name="_ValidationScriptsPartial" />
+    <!--BUNU koymadan önce kaydet tuşuna basınca hatayı yazık sekmeyi yeniliyodu yazdıktan sonra sekmeyi yenilemiyo
+        sadece boş bırakılan alanı belirtip cursor'u oraya koyuyo-->
+}

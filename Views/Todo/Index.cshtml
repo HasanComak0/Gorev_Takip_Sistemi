@@ -50,7 +50,9 @@
                     </td>
 
                     <td>
-                        <a class="btn btn-warning m-2">Düzenle</a>
+                        <!-- asp-route-id="item.Id" = "id isimli route parametresine item.Id değerini gönder."-->
+                        <!-- asp-route-id = "URL'de id isminde bir parametre oluştur."-->
+                        <a asp-controller="Todo" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning m-2">Düzenle</a>
                         <a class="btn btn-danger">Sil</a>
                     </td>
 

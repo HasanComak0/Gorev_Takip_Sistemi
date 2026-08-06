@@ -43,7 +43,7 @@ namespace Gorev_Takip_Sistemi.Controllers
             var todoItems = _context.TodoItems.ToList();
             return View(todoItems);
         }
-        public IActionResult Create() 
+        public IActionResult Create()
         {
             return View();
         }
@@ -54,10 +54,47 @@ namespace Gorev_Takip_Sistemi.Controllers
             ////return Content(todo.Title);//bu dalga tarayıcıya sadece düz metin gönderiyomuş
             //return RedirectToAction(nameof(Index));//"Tarayıcıya git ve Index Action'ına yeniden istek at." Yani burda Index sayfasına dönüyo sadece
 
-            _context.TodoItems.Add(todo);
-            _context.SaveChanges();
-            return RedirectToAction(nameof(Index));
 
+            //Eğer Formda hata varsa Veritabanına kaydetme Tekrar Create sayfasını aç kullanıcının yazdığı bilgiler silinmesin tekrar gelsin aynı sayfa
+            if (!ModelState.IsValid)//"Eğer model geçerli değilse, bu sayfayı tekrar aç ve kullanıcının yazdığı verileri geri gönder."
+            {
+                return View(todo);
+            }
+
+            _context.TodoItems.Add(todo);
+
+            _context.SaveChanges();
+
+            return RedirectToAction(nameof(Index));
+        }
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            var todo = _context.TodoItems.Find(id);
+
+            if (todo is null) 
+            {
+                return NotFound();//404
+            }
+
+            
+            return View(todo);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(TodoItem todo)
+        {
+            return Content(todo.Id.ToString());
+
+            if (!ModelState.IsValid)
+            {
+                return View(todo);
+            }
+
+            _context.TodoItems.Update(todo);
+            _context.SaveChanges();
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }
