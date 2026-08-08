@@ -72,26 +72,48 @@ namespace Gorev_Takip_Sistemi.Controllers
         {
             var todo = _context.TodoItems.Find(id);
 
-            if (todo is null) 
+            if (todo is null)
             {
                 return NotFound();//404
             }
-
-            
             return View(todo);
         }
 
         [HttpPost]
         public IActionResult Edit(TodoItem todo)
         {
-            return Content(todo.Id.ToString());
-
             if (!ModelState.IsValid)
             {
                 return View(todo);
             }
 
             _context.TodoItems.Update(todo);
+            _context.SaveChanges();
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public IActionResult Delete(int id)
+        {
+            var todo = _context.TodoItems.Find(id);
+
+            if (todo is null)
+            {
+                return NotFound(); 
+            }
+            return View(todo);
+        }
+
+        [HttpPost]
+        public IActionResult DeleteConfirmed(int id)
+        {
+            var todo = _context.TodoItems.Find(id);
+
+            if(todo is null)
+                return NotFound();
+
+            _context.TodoItems.Remove(todo);
             _context.SaveChanges();
 
             return RedirectToAction(nameof(Index));

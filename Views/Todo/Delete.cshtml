@@ -1,0 +1,29 @@
+﻿@model TodoItem
+
+@{
+    ViewData["Title"] = "Görev Sil";
+}
+
+<div class="container mt-4">
+
+    <h2>Görevi Sil</h2>
+
+    <div class="alert alert-danger">
+        <strong>@Model.Title</strong> görevini silmek istediğinize emin misiniz?
+    </div>
+
+    <form asp-action="DeleteConfirmed" method="post"><!--"Bu form gönderilirse POST olarak TodoController'daki DeleteConfirmed Action'ına git."-->
+
+        <input asp-for="Id" type="hidden" /><!--bunu gönderiyoruz post metoduna yukarıdaki açıklama satırındaki post isteğinin içerisine asp-for ile Id değeri konulup gönderiliyor-->
+
+        <button type="submit" class="btn btn-danger">
+            Evet, Sil
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Vazgeç
+        </a>
+
+    </form>
+
+</div>
