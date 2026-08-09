@@ -7,6 +7,22 @@
 <div class="container mt-4">
     <h2 class="mb-3">📋 Görev Listesi</h2>
 
+    <form method="get" class="mb-3">
+
+        <div class="input-group">
+            <input type="text"
+                   name="search"
+                   value="@Context.Request.Query["search"]"
+                   class="form-control"
+                   placeholder="Görev ara..." />
+
+            <button type="submit" class="btn btn-primary">
+                Ara
+            </button>
+        </div>
+
+    </form>
+
     <div class="d-flex justify-content-end mb-3">
         <a class="btn btn-primary" asp-area="" asp-controller="Todo" asp-action="Create">Yeni Görev Ekle</a>
     </div>

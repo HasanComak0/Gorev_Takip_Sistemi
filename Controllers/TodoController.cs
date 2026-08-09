@@ -1,6 +1,7 @@
 ﻿using Gorev_Takip_Sistemi.Data;
 using Gorev_Takip_Sistemi.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Gorev_Takip_Sistemi.Controllers
 {
@@ -13,7 +14,7 @@ namespace Gorev_Takip_Sistemi.Controllers
             _context = context;
         }
 
-        public IActionResult Index()
+        public IActionResult Index(bool? completed, string? search)
         {
             #region RamdeYazanKayıtlar
             //List<TodoItem> todoItem = new List<TodoItem>
@@ -39,8 +40,49 @@ namespace Gorev_Takip_Sistemi.Controllers
             //        IsCompleted = false
             //    }
             //};
-            #endregion  
-            var todoItems = _context.TodoItems.ToList();
+            #endregion
+
+            #region ListKullanarakYapilmisLINQ
+
+            //List<TodoItem> todoItems;
+
+            //if (completed is true)
+            //{
+            //    todoItems = _context.TodoItems
+            //        .Where(x => x.IsCompleted).ToList();
+            //}
+            //else if(completed is false)
+            //{
+            //    todoItems = _context.TodoItems
+            //        .Where(x => !x.IsCompleted).ToList();
+            //}
+            //else
+            //{
+            //    todoItems = _context.TodoItems.ToList();
+            //}
+            #endregion
+
+
+            IQueryable<TodoItem> query = _context.TodoItems;//bu aslında  IQueryable<TodoItem>
+            //Bunu kullanmamızın sebebi her seferinde sqle gidip sorgu atıp sqli meşgul etmemek.
+            //Burda IQueryable<TodoItem> demek oluyor ki "TodoItem'lar üzerinde henüz çalıştırılmamış bir sorgu." kod bloğunun devamında .Tolist() vb. parametreler kullanarak sorguyu tamamlicam ve çalışacak
+
+            if (completed is true)
+            {
+                query = query.Where(x => x.IsCompleted);
+            }
+            else if (completed is false)
+            {
+                query = query.Where(x => !x.IsCompleted);
+            }
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(x => x.Title.Contains(search));
+            }
+
+            var todoItems = query.ToList();
+
             return View(todoItems);
         }
         public IActionResult Create()
@@ -100,7 +142,7 @@ namespace Gorev_Takip_Sistemi.Controllers
 
             if (todo is null)
             {
-                return NotFound(); 
+                return NotFound();
             }
             return View(todo);
         }
@@ -110,7 +152,7 @@ namespace Gorev_Takip_Sistemi.Controllers
         {
             var todo = _context.TodoItems.Find(id);
 
-            if(todo is null)
+            if (todo is null)
                 return NotFound();
 
             _context.TodoItems.Remove(todo);
